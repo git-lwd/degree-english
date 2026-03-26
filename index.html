@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学位英语 · 每日阅读练习 - 2026年3月26日</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+    background: #f0f4f8;
+    color: #2d3748;
+    line-height: 1.8;
+  }
+  .header {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1);
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+  }
+  .header h1 { font-size: 22px; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: 0.85; }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    height: 8px;
+    margin: 14px auto 0;
+    max-width: 320px;
+  }
+  .progress-bar {
+    background: #ffd54f;
+    height: 8px;
+    border-radius: 10px;
+    transition: width 0.5s;
+    width: 0%;
+  }
+  .progress-text { font-size: 13px; margin-top: 6px; opacity: 0.9; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
+
+  .passage-card {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .passage-header {
+    background: #e8f0fe;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .passage-num {
+    background: #1a73e8;
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 15px; flex-shrink: 0;
+  }
+  .passage-title { font-size: 16px; font-weight: 600; color: #1a73e8; }
+  .passage-meta { font-size: 12px; color: #5f6368; margin-left: auto; }
+
+  .passage-text {
+    padding: 18px 20px;
+    font-size: 15px;
+    color: #3c4043;
+    border-bottom: 1px solid #f1f3f4;
+    line-height: 2;
+  }
+  .passage-text p { margin-bottom: 12px; }
+  .passage-text p:last-child { margin-bottom: 0; }
+
+  .questions { padding: 16px 20px; }
+  .question-block { margin-bottom: 22px; }
+  .question-block:last-child { margin-bottom: 0; }
+
+  .question-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #202124;
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+  .question-text span.q-num {
+    display: inline-block;
+    background: #1a73e8;
+    color: white;
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 12px;
+    margin-right: 6px;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    transition: all 0.2s;
+    line-height: 1.5;
+  }
+  .option-btn:hover:not(.answered) { border-color: #1a73e8; background: #e8f0fe; }
+  .option-btn .opt-label {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #f1f3f4;
+    color: #5f6368;
+    font-weight: bold;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .option-btn.correct {
+    border-color: #34a853;
+    background: #e6f4ea;
+  }
+  .option-btn.correct .opt-label {
+    background: #34a853;
+    color: white;
+  }
+  .option-btn.wrong {
+    border-color: #ea4335;
+    background: #fce8e6;
+  }
+  .option-btn.wrong .opt-label {
+    background: #ea4335;
+    color: white;
+  }
+  .option-btn.show-correct {
+    border-color: #34a853;
+    background: #e6f4ea;
+    opacity: 0.7;
+  }
+  .option-btn.show-correct .opt-label {
+    background: #34a853;
+    color: white;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback.correct-fb { background: #e6f4ea; color: #137333; border-left: 4px solid #34a853; }
+  .feedback.wrong-fb { background: #fce8e6; color: #c5221f; border-left: 4px solid #ea4335; }
+
+  .score-panel {
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .score-panel h2 { font-size: 20px; margin-bottom: 8px; color: #1a73e8; }
+  .score-big { font-size: 56px; font-weight: bold; color: #1a73e8; line-height: 1; margin: 16px 0 8px; }
+  .score-sub { font-size: 15px; color: #5f6368; }
+  .score-msg { margin-top: 16px; font-size: 15px; color: #202124; padding: 12px 20px; background: #e8f0fe; border-radius: 10px; }
+
+  .btn-submit {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: #1557b0; }
+  .btn-submit:disabled { background: #9aa0a6; cursor: not-allowed; }
+
+  .tag {
+    display: inline-block;
+    background: #e8f0fe;
+    color: #1a73e8;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-right: 4px;
+    font-weight: 500;
+  }
+
+  footer {
+    text-align: center;
+    color: #9aa0a6;
+    font-size: 12px;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📖 学位英语 · 每日阅读练习</h1>
+  <p>2026年3月26日 &nbsp;|&nbsp; 共3篇 · 15道题</p>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div class="progress-text" id="progressText">已答 0 / 15 题</div>
+</div>
+
+<div class="container">
+
+<!-- ========== PASSAGE 1 ========== -->
+<div class="passage-card">
+  <div class="passage-header">
+    <div class="passage-num">1</div>
+    <div>
+      <div class="passage-title">The Benefits of Reading</div>
+      <div><span class="tag">说明文</span><span class="tag">文化教育</span></div>
+    </div>
+    <div class="passage-meta">约200词</div>
+  </div>
+  <div class="passage-text">
+    <p>Reading is one of the most beneficial habits a person can develop. Unlike watching television or browsing social media, reading requires active mental engagement. When you read a book, your brain must work to visualize scenes, understand complex ideas, and follow a narrative thread. This mental exercise strengthens cognitive abilities and improves concentration.</p>
+    <p>Research has consistently shown that regular readers have larger vocabularies, better writing skills, and stronger analytical thinking. A study conducted at Stanford University found that literary reading activates parts of the brain associated with movement and sensation, meaning that readers literally experience what they read.</p>
+    <p>Furthermore, reading reduces stress significantly. According to a University of Sussex study, just six minutes of reading can reduce stress levels by up to 68 percent—more effectively than listening to music or taking a walk. The reason is that reading forces the mind to focus on a single task, which naturally eases tension.</p>
+    <p>Despite the rise of digital media, books remain an irreplaceable tool for deep learning and personal growth. Whether you prefer fiction or non-fiction, making time to read each day is one of the best investments you can make in yourself.</p>
+  </div>
+  <div class="questions" id="passage1-questions">
+
+    <div class="question-block" data-id="p1q1">
+      <div class="question-text"><span class="q-num">Q1</span> According to the passage, what makes reading different from watching television?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p1q1','A')" data-val="A"><span class="opt-label">A</span>Reading is more entertaining and relaxing.</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q1','B')" data-val="B"><span class="opt-label">B</span>Reading requires active mental engagement.</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q1','C')" data-val="C"><span class="opt-label">C</span>Reading is cheaper and more accessible.</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q1','D')" data-val="D"><span class="opt-label">D</span>Reading takes less time and effort.</button>
+      </div>
+      <div class="feedback" id="fb-p1q1"></div>
+    </div>
+
+    <div class="question-block" data-id="p1q2">
+      <div class="question-text"><span class="q-num">Q2</span> The Stanford University study showed that literary reading ______.</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p1q2','A')" data-val="A"><span class="opt-label">A</span>improves memory and concentration</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q2','B')" data-val="B"><span class="opt-label">B</span>activates brain regions linked to movement and sensation</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q2','C')" data-val="C"><span class="opt-label">C</span>reduces stress more than listening to music</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q2','D')" data-val="D"><span class="opt-label">D</span>increases vocabulary by 68 percent</button>
+      </div>
+      <div class="feedback" id="fb-p1q2"></div>
+    </div>
+
+    <div class="question-block" data-id="p1q3">
+      <div class="question-text"><span class="q-num">Q3</span> According to a University of Sussex study, reading for six minutes can reduce stress by ______.</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p1q3','A')" data-val="A"><span class="opt-label">A</span>about 28 percent</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q3','B')" data-val="B"><span class="opt-label">B</span>about 48 percent</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q3','C')" data-val="C"><span class="opt-label">C</span>up to 68 percent</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q3','D')" data-val="D"><span class="opt-label">D</span>nearly 88 percent</button>
+      </div>
+      <div class="feedback" id="fb-p1q3"></div>
+    </div>
+
+    <div class="question-block" data-id="p1q4">
+      <div class="question-text"><span class="q-num">Q4</span> The word "irreplaceable" in the last paragraph most likely means ______.</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p1q4','A')" data-val="A"><span class="opt-label">A</span>outdated and useless</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q4','B')" data-val="B"><span class="opt-label">B</span>very expensive</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q4','C')" data-val="C"><span class="opt-label">C</span>cannot be replaced by anything else</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q4','D')" data-val="D"><span class="opt-label">D</span>difficult to understand</button>
+      </div>
+      <div class="feedback" id="fb-p1q4"></div>
+    </div>
+
+    <div class="question-block" data-id="p1q5">
+      <div class="question-text"><span class="q-num">Q5</span> What is the main purpose of this passage?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p1q5','A')" data-val="A"><span class="opt-label">A</span>To compare books with digital media</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q5','B')" data-val="B"><span class="opt-label">B</span>To persuade readers to develop a reading habit</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q5','C')" data-val="C"><span class="opt-label">C</span>To criticize people who watch too much TV</button>
+        <button class="option-btn" onclick="selectOption(this,'p1q5','D')" data-val="D"><span class="opt-label">D</span>To introduce the history of books</button>
+      </div>
+      <div class="feedback" id="fb-p1q5"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== PASSAGE 2 ========== -->
+<div class="passage-card">
+  <div class="passage-header">
+    <div class="passage-num">2</div>
+    <div>
+      <div class="passage-title">Remote Work: Pros and Cons</div>
+      <div><span class="tag">议论文</span><span class="tag">社会话题</span></div>
+    </div>
+    <div class="passage-meta">约200词</div>
+  </div>
+  <div class="passage-text">
+    <p>The COVID-19 pandemic accelerated the shift toward remote work, forcing companies worldwide to adapt quickly. Now that the immediate crisis has passed, many organizations are wrestling with whether to maintain remote work policies, return to the office, or adopt a hybrid model.</p>
+    <p>Proponents of remote work argue that it offers significant benefits for employees. Workers save time and money by eliminating daily commutes, enjoy greater flexibility in managing their schedules, and often report higher job satisfaction. Studies suggest that remote workers can be equally or even more productive than their office-based counterparts, particularly for tasks requiring deep concentration.</p>
+    <p>However, critics point out several drawbacks. Remote work can blur the boundaries between professional and personal life, making it harder to "switch off" after hours. Junior employees may miss out on valuable mentoring opportunities and the informal learning that happens naturally in an office environment. Additionally, some people find working from home isolating, which can negatively affect mental health.</p>
+    <p>The debate is unlikely to be resolved soon. What seems clear is that the future of work will not be one-size-fits-all. Different industries, roles, and individuals will require different arrangements, and companies that offer flexibility are likely to attract and retain top talent.</p>
+  </div>
+  <div class="questions" id="passage2-questions">
+
+    <div class="question-block" data-id="p2q1">
+      <div class="question-text"><span class="q-num">Q6</span> What prompted the rapid shift to remote work mentioned in the passage?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p2q1','A')" data-val="A"><span class="opt-label">A</span>Advances in communication technology</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q1','B')" data-val="B"><span class="opt-label">B</span>Employee demand for more flexibility</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q1','C')" data-val="C"><span class="opt-label">C</span>The COVID-19 pandemic</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q1','D')" data-val="D"><span class="opt-label">D</span>Rising costs of office space</button>
+      </div>
+      <div class="feedback" id="fb-p2q1"></div>
+    </div>
+
+    <div class="question-block" data-id="p2q2">
+      <div class="question-text"><span class="q-num">Q7</span> Which of the following is listed as an advantage of remote work?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p2q2','A')" data-val="A"><span class="opt-label">A</span>Better mentoring for junior staff</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q2','B')" data-val="B"><span class="opt-label">B</span>Saving time and money on commuting</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q2','C')" data-val="C"><span class="opt-label">C</span>Easier team communication</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q2','D')" data-val="D"><span class="opt-label">D</span>Clearer work-life boundaries</button>
+      </div>
+      <div class="feedback" id="fb-p2q2"></div>
+    </div>
+
+    <div class="question-block" data-id="p2q3">
+      <div class="question-text"><span class="q-num">Q8</span> According to critics, what problem might junior employees face when working remotely?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p2q3','A')" data-val="A"><span class="opt-label">A</span>They may struggle with technology</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q3','B')" data-val="B"><span class="opt-label">B</span>They may miss valuable mentoring opportunities</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q3','C')" data-val="C"><span class="opt-label">C</span>They may become too productive</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q3','D')" data-val="D"><span class="opt-label">D</span>They may have difficulty setting up home offices</button>
+      </div>
+      <div class="feedback" id="fb-p2q3"></div>
+    </div>
+
+    <div class="question-block" data-id="p2q4">
+      <div class="question-text"><span class="q-num">Q9</span> The phrase "one-size-fits-all" in the last paragraph suggests that ______.</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p2q4','A')" data-val="A"><span class="opt-label">A</span>remote work suits every company</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q4','B')" data-val="B"><span class="opt-label">B</span>a single work model cannot satisfy everyone's needs</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q4','C')" data-val="C"><span class="opt-label">C</span>office work is best for all employees</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q4','D')" data-val="D"><span class="opt-label">D</span>clothing brands should offer universal sizes</button>
+      </div>
+      <div class="feedback" id="fb-p2q4"></div>
+    </div>
+
+    <div class="question-block" data-id="p2q5">
+      <div class="question-text"><span class="q-num">Q10</span> What is the author's attitude toward the future of remote work?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p2q5','A')" data-val="A"><span class="opt-label">A</span>Strongly in favor of full remote work</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q5','B')" data-val="B"><span class="opt-label">B</span>Strongly opposed to remote work</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q5','C')" data-val="C"><span class="opt-label">C</span>Balanced and objective, acknowledging both sides</button>
+        <button class="option-btn" onclick="selectOption(this,'p2q5','D')" data-val="D"><span class="opt-label">D</span>Uncertain and confused about the topic</button>
+      </div>
+      <div class="feedback" id="fb-p2q5"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== PASSAGE 3 ========== -->
+<div class="passage-card">
+  <div class="passage-header">
+    <div class="passage-num">3</div>
+    <div>
+      <div class="passage-title">Artificial Intelligence in Healthcare</div>
+      <div><span class="tag">科技</span><span class="tag">推断题</span></div>
+    </div>
+    <div class="passage-meta">约200词</div>
+  </div>
+  <div class="passage-text">
+    <p>Artificial intelligence is rapidly transforming the healthcare industry, offering new tools that can improve diagnosis, treatment, and patient outcomes. Machine learning algorithms can now analyze medical images—such as X-rays and MRI scans—with accuracy comparable to, and sometimes exceeding, that of human specialists.</p>
+    <p>One promising application is in early disease detection. AI systems trained on millions of patient records can identify patterns that indicate the early stages of diseases like cancer, diabetes, and heart disease, often before symptoms become apparent. Early detection dramatically improves survival rates and reduces treatment costs.</p>
+    <p>AI is also being used to personalize treatment plans. Rather than applying a standard protocol to all patients, AI can analyze an individual's genetic profile, lifestyle, and medical history to recommend the most effective treatment. This personalized approach is expected to reduce adverse drug reactions and improve recovery times.</p>
+    <p>Despite these advances, important challenges remain. Privacy concerns around patient data, the risk of algorithmic bias, and the need for regulatory oversight are critical issues that must be addressed. Moreover, many healthcare professionals worry that an overreliance on AI could diminish the human element of medicine—the empathy and intuition that machines cannot replicate.</p>
+  </div>
+  <div class="questions" id="passage3-questions">
+
+    <div class="question-block" data-id="p3q1">
+      <div class="question-text"><span class="q-num">Q11</span> According to the passage, AI can analyze medical images with accuracy that ______.</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p3q1','A')" data-val="A"><span class="opt-label">A</span>far exceeds human specialists in all cases</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q1','B')" data-val="B"><span class="opt-label">B</span>is comparable to or sometimes exceeds that of human specialists</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q1','C')" data-val="C"><span class="opt-label">C</span>is much lower than that of trained doctors</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q1','D')" data-val="D"><span class="opt-label">D</span>is still in early experimental stages</button>
+      </div>
+      <div class="feedback" id="fb-p3q1"></div>
+    </div>
+
+    <div class="question-block" data-id="p3q2">
+      <div class="question-text"><span class="q-num">Q12</span> Why is early disease detection important, according to the passage?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p3q2','A')" data-val="A"><span class="opt-label">A</span>It makes AI systems more accurate</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q2','B')" data-val="B"><span class="opt-label">B</span>It improves survival rates and reduces treatment costs</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q2','C')" data-val="C"><span class="opt-label">C</span>It reduces the workload of doctors</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q2','D')" data-val="D"><span class="opt-label">D</span>It allows patients to avoid hospitals entirely</button>
+      </div>
+      <div class="feedback" id="fb-p3q2"></div>
+    </div>
+
+    <div class="question-block" data-id="p3q3">
+      <div class="question-text"><span class="q-num">Q13</span> What information does AI use to personalize treatment plans?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p3q3','A')" data-val="A"><span class="opt-label">A</span>Patient's financial situation and insurance coverage</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q3','B')" data-val="B"><span class="opt-label">B</span>Genetic profile, lifestyle, and medical history</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q3','C')" data-val="C"><span class="opt-label">C</span>Doctor's personal preferences and experience</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q3','D')" data-val="D"><span class="opt-label">D</span>Hospital ratings and geographical location</button>
+      </div>
+      <div class="feedback" id="fb-p3q3"></div>
+    </div>
+
+    <div class="question-block" data-id="p3q4">
+      <div class="question-text"><span class="q-num">Q14</span> What concern do many healthcare professionals have about AI?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p3q4','A')" data-val="A"><span class="opt-label">A</span>AI systems are too expensive to maintain</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q4','B')" data-val="B"><span class="opt-label">B</span>AI may replace all medical jobs in the future</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q4','C')" data-val="C"><span class="opt-label">C</span>Overreliance on AI could reduce the human element of medicine</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q4','D')" data-val="D"><span class="opt-label">D</span>AI cannot process large amounts of data quickly enough</button>
+      </div>
+      <div class="feedback" id="fb-p3q4"></div>
+    </div>
+
+    <div class="question-block" data-id="p3q5">
+      <div class="question-text"><span class="q-num">Q15</span> Which of the following can be inferred from the passage?</div>
+      <div class="options">
+        <button class="option-btn" onclick="selectOption(this,'p3q5','A')" data-val="A"><span class="opt-label">A</span>AI will completely replace human doctors within ten years</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q5','B')" data-val="B"><span class="opt-label">B</span>The use of AI in healthcare requires careful management and regulation</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q5','C')" data-val="C"><span class="opt-label">C</span>Patients prefer AI diagnosis over human diagnosis</button>
+        <button class="option-btn" onclick="selectOption(this,'p3q5','D')" data-val="D"><span class="opt-label">D</span>AI in healthcare is currently banned in most countries</button>
+      </div>
+      <div class="feedback" id="fb-p3q5"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== SCORE PANEL ========== -->
+<div class="score-panel" id="scorePanel" style="display:none;">
+  <h2>🎉 练习完成！</h2>
+  <div class="score-big" id="scoreBig">--</div>
+  <div class="score-sub" id="scoreSub">--</div>
+  <div class="score-msg" id="scoreMsg"></div>
+</div>
+
+<button class="btn-submit" id="submitBtn" onclick="submitAll()" disabled>提交答案（已答 0/15 题）</button>
+
+</div>
+
+<footer>广州学位英语冲刺 · 每日阅读练习 · 2026-03-26</footer>
+
+<script>
+// 答案配置
+const ANSWERS = {
+  p1q1: { correct: 'B', explanation: '文章第一段明确指出"reading requires active mental engagement"（阅读需要积极的脑力参与），这与看电视形成对比。' },
+  p1q2: { correct: 'B', explanation: '斯坦福大学研究发现"literary reading activates parts of the brain associated with movement and sensation"（文学阅读激活与运动和感觉相关的脑区）。' },
+  p1q3: { correct: 'C', explanation: '苏塞克斯大学研究表明，阅读6分钟可将压力减少"up to 68 percent"（高达68%）。' },
+  p1q4: { correct: 'C', explanation: '"irreplaceable"由前缀ir-（不）+ replace（替代）+ able 构成，意为"不可替代的"。' },
+  p1q5: { correct: 'B', explanation: '文章通篇列举阅读的好处（提高认知、减压、促进成长），目的是说服读者养成阅读习惯。' },
+  p2q1: { correct: 'C', explanation: '文章第一句明确说"The COVID-19 pandemic accelerated the shift toward remote work"（新冠疫情加速了远程办公的转变）。' },
+  p2q2: { correct: 'B', explanation: '第二段列举远程办公优点，其中包括"Workers save time and money by eliminating daily commutes"（省去通勤的时间和金钱）。' },
+  p2q3: { correct: 'B', explanation: '第三段批评者指出"Junior employees may miss out on valuable mentoring opportunities"（初级员工可能错过宝贵的指导机会）。' },
+  p2q4: { correct: 'B', explanation: '"one-size-fits-all"字面意思是"一个尺寸适合所有人"，此处比喻"一种模式不能满足所有人的需求"，上下文也印证了这一点。' },
+  p2q5: { correct: 'C', explanation: '文章客观列举了远程办公的优缺点，并在最后提出灵活安排的建议，态度均衡客观。' },
+  p3q1: { correct: 'B', explanation: '文章第一段说AI分析医学图像的准确性"comparable to, and sometimes exceeding, that of human specialists"（与人类专家相当，有时甚至超越）。' },
+  p3q2: { correct: 'B', explanation: '第二段指出"Early detection dramatically improves survival rates and reduces treatment costs"（早期发现显著提高存活率并降低治疗费用）。' },
+  p3q3: { correct: 'B', explanation: '第三段明确列出AI分析"genetic profile, lifestyle, and medical history"（基因图谱、生活方式和病史）来个性化治疗方案。' },
+  p3q4: { correct: 'C', explanation: '最后一段提到医疗专业人员担忧"overreliance on AI could diminish the human element of medicine"（过度依赖AI会削弱医学中的人文关怀因素）。' },
+  p3q5: { correct: 'B', explanation: '文章最后一段列举了隐私、算法偏见、监管等挑战，可以推断AI在医疗领域的使用需要谨慎管理和监管。A、C、D均无法从原文中合理推断。' },
+};
+
+let userAnswers = {};
+let answered = new Set();
+const TOTAL = 15;
+
+function selectOption(btn, qid, val) {
+  // 已答过则不允许重选
+  if (answered.has(qid)) return;
+
+  const block = btn.closest('.question-block');
+  const allBtns = block.querySelectorAll('.option-btn');
+  const correct = ANSWERS[qid].correct;
+  const explanation = ANSWERS[qid].explanation;
+  const fb = document.getElementById('fb-' + qid);
+
+  // 标记所有按钮为不可点击
+  allBtns.forEach(b => b.classList.add('answered'));
+
+  // 判断对错
+  if (val === correct) {
+    btn.classList.add('correct');
+    fb.className = 'feedback correct-fb';
+    fb.innerHTML = '✅ <strong>回答正确！</strong> ' + explanation;
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'feedback wrong-fb';
+    fb.innerHTML = '❌ <strong>回答有误。</strong> ' + explanation;
+    // 显示正确答案
+    allBtns.forEach(b => {
+      if (b.getAttribute('data-val') === correct) {
+        b.classList.add('show-correct');
+      }
+    });
+  }
+
+  fb.style.display = 'block';
+  userAnswers[qid] = val;
+  answered.add(qid);
+
+  // 更新进度
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = answered.size;
+  const pct = Math.round(count / TOTAL * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `已答 ${count} / ${TOTAL} 题`;
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = `提交答案（已答 ${count}/${TOTAL} 题）`;
+  btn.disabled = (count < TOTAL);
+}
+
+function submitAll() {
+  let correct = 0;
+  for (const qid in userAnswers) {
+    if (userAnswers[qid] === ANSWERS[qid].correct) correct++;
+  }
+  const pct = Math.round(correct / TOTAL * 100);
+  document.getElementById('scoreBig').textContent = correct + ' / ' + TOTAL;
+  document.getElementById('scoreSub').textContent = `正确率 ${pct}%`;
+
+  let msg = '';
+  if (pct >= 90) msg = '🏆 优秀！掌握扎实，继续保持这种状态！';
+  else if (pct >= 70) msg = '👍 良好！大部分题型已经掌握，针对错题再巩固一下。';
+  else if (pct >= 50) msg = '📚 还需努力！建议重读错题解析，找出薄弱点重点突破。';
+  else msg = '💪 不要气馁！阅读理解需要多练习，每天坚持就会进步的！';
+
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scorePanel').style.display = 'block';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').textContent = '已提交';
+  document.getElementById('scorePanel').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
